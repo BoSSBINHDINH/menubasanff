@@ -1,263 +1,315 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FF Tool</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Dịch Token và Hex</title>
     <style>
-        .glow-text {
-            text-shadow: 0 0 15px #ff0000, 0 0 30px #ff7700, 0 0 45px #ffff00, 0 0 60px #00ff00, 0 0 75px #0000ff, 0 0 90px #8a2be2;
-            animation: rainbow-glow 1.5s linear infinite;
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
         }
-        .glow-box {
-            box-shadow: 0 0 25px #ff0000, 0 0 50px #ffff00, 0 0 75px #00ff00;
-            animation: rainbow-box 2s linear infinite;
+        .login-box {
+            background: rgba(0,0,0,0.8);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
         }
-        @keyframes rainbow-glow {
-            0% { text-shadow: 0 0 15px #ff0000, 0 0 30px #ff7700; }
-            16% { text-shadow: 0 0 15px #ffff00, 0 0 30px #00ff00; }
-            33% { text-shadow: 0 0 15px #0000ff, 0 0 30px #8a2be2; }
-            50% { text-shadow: 0 0 15px #ff00ff, 0 0 30px #ff1493; }
-            66% { text-shadow: 0 0 15px #00ffff, 0 0 30px #00bfff; }
-            83% { text-shadow: 0 0 15px #ff8c00, 0 0 30px #ff4500; }
-            100% { text-shadow: 0 0 15px #ff0000, 0 0 30px #ff7700; }
+        .login-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
         }
-        @keyframes rainbow-box {
-            0% { box-shadow: 0 0 25px #ff0000, 0 0 50px #ff0000; }
-            16% { box-shadow: 0 0 25px #ffff00, 0 0 50px #ffff00; }
-            33% { box-shadow: 0 0 25px #00ff00, 0 0 50px #00ff00; }
-            50% { box-shadow: 0 0 25px #0000ff, 0 0 50px #0000ff; }
-            66% { box-shadow: 0 0 25px #ff00ff, 0 0 50px #ff00ff; }
-            83% { box-shadow: 0 0 25px #00ffff, 0 0 50px #00ffff; }
-            100% { box-shadow: 0 0 25px #ff0000, 0 0 50px #ff0000; }
+        .login-box button {
+            background: #ff6f61;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
         }
-        .hacker-bg {
-            background: #0a0a0a;
-            background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 20px 20px;
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 600% 600%;
+            animation: rainbow 10s ease infinite;
+            padding: 50px;
+            color: #fff;
+        }
+        h1 {
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+        }
+        input[type="text"], button {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #ff6f61;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            background-color: #ff5a3e;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1em;
+            text-align: center;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
         }
     </style>
 </head>
-<body class="hacker-bg min-h-screen text-green-500 font-mono overflow-y-auto relative">
-    <!-- Login Page -->
-    <div id="login-page" class="w-full max-w-md p-8 rounded-lg glow-box mx-auto my-auto absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-        <div class="text-center mb-8">
-            <h1 class="text-4xl font-bold glow-text mb-2">FF TOOL</h1>
-            <p class="text-3xl font-bold glow-text">By BOSSdepzai</p>
-        </div>
-        
-        <form id="login-form" class="space-y-6">
-            <div>
-                <label for="username" class="block text-sm font-medium mb-1">Username</label>
-                <input type="text" id="username" class="w-full px-4 py-2 bg-black border border-green-500 rounded focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Enter username">
+<body>
+    <div class="login-container" style="display:none;">
+        <div class="login-box">
+            <h2>Đăng nhập</h2>
+            <input type="password" id="accessKey" placeholder="Nhập key truy cập">
+            <div style="display: flex; gap: 10px; justify-content: space-between;">
+                <button onclick="startVerification()" style="background: #4CAF50;">Get Key</button>
+                <button onclick="verifyKey()">Xác nhận</button>
             </div>
-            
-            <div>
-                <label for="password" class="block text-sm font-medium mb-1">Password</label>
-                <input type="password" id="password" class="w-full px-4 py-2 bg-black border border-green-500 rounded focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Enter password">
-            </div>
-            
-            <button type="submit" class="w-full py-2 bg-green-900 hover:bg-green-800 text-white font-bold rounded transition duration-200 flex items-center justify-center">
-                <i class="fas fa-sign-in-alt mr-2"></i> LOGIN
-            </button>
-        </form>
-        
-        <div class="mt-6 text-center text-xs">
-            <p>For educational purposes only</p>
-        </div>
-    </div>
-    
-    <!-- Menu Page (hidden initially) -->
-    <div id="menu-page" class="hidden w-full max-w-4xl mx-auto p-8 rounded-lg glow-box mt-20">
-        <div class="text-center mb-8">
-            <h1 class="text-4xl font-bold glow-text mb-2">MENU TOOL</h1>
-            <p class="text-sm">Welcome, BossDepTrai</p>
-            <div id="login-success" class="hidden mt-4 p-2 bg-green-900 text-white rounded text-sm">
-                <i class="fas fa-check-circle mr-2"></i> Đăng nhập thành công!
-            </div>
-        </div>
-        
-        <div class="flex flex-row gap-4 mb-8">
-            <div class="p-4 bg-black bg-opacity-50 rounded border border-green-500 transition">
-                <div class="flex justify-between items-center">
-                    <h3 class="font-bold text-lg flex items-center">
-                        <i class="fas fa-crosshairs mr-2"></i> 1. AIM BOT
-                    </h3>
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="aimbot-toggle" class="sr-only peer">
-                        <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
-                    </label>
-                </div>
-                <p class="text-xs mt-1">Precision aiming assistance</p>
-                <div id="aimbot-status" class="hidden mt-2 text-green-400 text-xs">
-                    <i class="fas fa-circle mr-1"></i> AIM BOT: Đã bật thành công
-                </div>
-            </div>
-            
-            <div class="p-4 bg-black bg-opacity-50 rounded border border-green-500 transition">
-                <div class="flex justify-between items-center">
-                    <h3 class="font-bold text-lg flex items-center">
-                        <i class="fas fa-user-edit mr-2"></i> 2. REGEDIT
-                    </h3>
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="regedit-toggle" class="sr-only peer">
-                        <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
-                    </label>
-                </div>
-                <p class="text-xs mt-1">System registry modifications</p>
-                <div id="regedit-status" class="hidden mt-2 text-green-400 text-xs">
-                    <i class="fas fa-circle mr-1"></i> REGEDIT: Đã bật thành công
-                </div>
-            </div>
-            
-            <div class="p-4 bg-black bg-opacity-50 rounded border border-green-500 transition">
-                <h3 class="font-bold text-lg flex items-center">
-                    <i class="fas fa-tachometer-alt mr-2"></i> 3. DPI SETTINGS
-                </h3>
-                <p class="text-xs mt-1">Mouse sensitivity adjustments (1000-3500)</p>
-                <div class="mt-3">
-                    <input type="range" id="dpi-slider" min="1000" max="3500" value="2000" step="100" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
-                    <div class="flex justify-between text-xs mt-1">
-                        <span>1000</span>
-                        <span id="dpi-value">2000 DPI</span>
-                        <span>3500</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="mt-6 flex flex-col gap-4">
-            <button id="ff-normal" class="w-full py-2 bg-blue-900 hover:bg-blue-800 text-white font-bold rounded transition duration-200 flex items-center justify-center">
-                <i class="fas fa-gamepad mr-2"></i> BẬT FF THƯỜNG
-            </button>
-            
-            <button id="ff-max" class="w-full py-2 bg-purple-900 hover:bg-purple-800 text-white font-bold rounded transition duration-200 flex items-center justify-center">
-                <i class="fas fa-gamepad mr-2"></i> BẬT FF MAX
-            </button>
-        </div>
-        <div id="ff-launch-status" class="hidden mt-4 p-2 bg-green-900 text-white rounded text-sm text-center">
-            <i class="fas fa-check-circle mr-2"></i> Đã khởi động FF thành công! Đang chuyển hướng...
-        </div>
-        
-        <div class="mt-6 text-center text-xs">
-            <p>This is a fictional UI - No actual hacks provided</p>
         </div>
     </div>
 
-    <div id="features-activated" class="fixed bottom-4 left-0 right-0 flex justify-center hidden">
-        <div class="bg-green-900 text-white px-4 py-2 rounded-full glow-box flex items-center">
-            <i class="fas fa-check mr-2"></i> V đã bật thành công!
-        </div>
+    <div class="container" style="display:none;">
+        <h1>Dịch Token và Hex</h1>
+        <select id="functionSelect">
+            <option value="token">Dịch Token</option>
+            <option value="hexToChar">Dịch Hex Sang Chữ</option>
+            <option value="charToHex">Dịch Chữ Sang Hex</option>
+        </select>
+        <input type="text" id="inputValue" placeholder="Nhập giá trị">
+        <button onclick="performConversion()" style="margin: 10px auto; display: block; width: 120px;">Dịch</button>
+        <div class="result" id="result"></div>
     </div>
 
     <script>
-        document.getElementById('login-form').addEventListener('submit', function(e) {
-            e.preventDefault();
+        // Verification steps
+        let currentStep = 0;
+        const verificationSteps = [
+            {
+                question: "Giải phương trình: 3x + 5 = 20",
+                answer: "5"
+            },
+            {
+                instruction: "Follow TikTok để nhận key",
+                link: "https://www.tiktok.com/@casiomasterdoimoi2409?lang=vi-VN"
+            },
+            {
+                instruction: "Click để hiện key"
+            }
+        ];
+
+        function startVerification() {
+            currentStep = 0;
+            showVerificationStep();
+        }
+
+        function showVerificationStep() {
+            const step = verificationSteps[currentStep];
+            let content = '';
             
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            
-            if(username === 'bossdeptrai' && password === 'bosshaywin') {
-                document.getElementById('login-page').classList.add('hidden');
-                document.getElementById('menu-page').classList.remove('hidden');
-                document.getElementById('login-success').classList.remove('hidden');
-                
-                // Add typing animation effect
-                const menuItems = document.querySelectorAll('#menu-page h3');
-                menuItems.forEach((item, index) => {
-                    item.style.opacity = '0';
-                    setTimeout(() => {
-                        item.style.transition = 'opacity 0.5s ease';
-                        item.style.opacity = '1';
-                    }, 200 * index);
-                });
+            if (currentStep === 0) {
+                content = `
+                    <h3>Bước 1: Câu hỏi toán</h3>
+                    <p>${step.question}</p>
+                    <input type="text" id="mathAnswer" placeholder="Nhập đáp án">
+                    <button onclick="checkMathAnswer()">Kiểm tra</button>
+                `;
+            } else if (currentStep === 1) {
+                content = `
+                    <h3>Bước 2: Follow TikTok</h3>
+                    <p>${step.instruction}</p>
+                    <a href="${step.link}" target="_blank" style="color: #ff6f61;">Truy cập TikTok</a>
+                    <button onclick="nextStep()" style="margin-top: 20px;">Đã follow</button>
+                `;
             } else {
-                alert('Invalid credentials! Try: bossdeptrai / bosshaywin');
+                const randomKey = Math.random().toString(36).substring(2, 8).toUpperCase();
+                content = `
+                    <h3>Bước 3: Nhận key</h3>
+                    <p>${step.instruction}</p>
+                    <button onclick="showKey('${randomKey}')">Hiện key</button>
+                    <div id="keyResult" style="margin-top: 10px;"></div>
+                `;
             }
-        });
-        
-        // Add some terminal-like effects
-        const terminalText = "Initializing system...\nChecking credentials...\nLoading modules...";
-        const terminalElement = document.createElement('div');
-        terminalElement.className = 'fixed bottom-0 left-0 p-4 text-xs opacity-70 hidden md:block';
-        terminalElement.style.fontFamily = 'monospace';
-        terminalElement.style.whiteSpace = 'pre';
-        document.body.appendChild(terminalElement);
-        
-        let i = 0;
-        const typeTerminal = () => {
-            if (i < terminalText.length) {
-                terminalElement.textContent += terminalText.charAt(i);
-                i++;
-                setTimeout(typeTerminal, Math.random() * 100);
+            
+            document.querySelector('.login-box').innerHTML = `
+                <h2>Xác minh 3 bước</h2>
+                ${content}
+                <button onclick="backToLogin()" style="margin-top: 20px; background: #666;">Quay lại</button>
+            `;
+        }
+
+        function checkMathAnswer() {
+            const answer = document.getElementById('mathAnswer').value.trim();
+            if (answer === verificationSteps[0].answer) {
+                currentStep++;
+                showVerificationStep();
+            } else {
+                alert('Sai rồi! Thử lại nhé.');
             }
+        }
+
+        function nextStep() {
+            currentStep++;
+            showVerificationStep();
+        }
+
+        function showKey(key) {
+            document.getElementById('keyResult').innerHTML = `
+                <p>Key của bạn: <strong>${key}</strong></p>
+                <p>Copy key này và dán vào ô đăng nhập</p>
+            `;
+        }
+
+        function backToLogin() {
+            document.querySelector('.login-box').innerHTML = `
+                <h2>Đăng nhập</h2>
+                <input type="password" id="accessKey" placeholder="Nhập key truy cập">
+                <div style="display: flex; gap: 10px; justify-content: space-between;">
+                    <button onclick="startVerification()" style="background: #4CAF50;">Get Key</button>
+                    <button onclick="verifyKey()">Xác nhận</button>
+                </div>
+            `;
+        }
+
+        function verifyKey() {
+            const key = document.getElementById('accessKey').value;
+            if (key === 'boss') {
+                document.querySelector('.login-container').style.display = 'none';
+                document.querySelector('.container').style.display = 'block';
+            } else {
+                alert('Key không hợp lệ!');
+                window.location.href = "about:blank";
+            }
+        }
+
+        // Store the key in localStorage when shown
+        function showKey(key) {
+            localStorage.setItem('tempKey', key);
+            document.getElementById('keyResult').innerHTML = `
+                <p>Key của bạn: <strong>${key}</strong></p>
+                <p>Copy key này và dán vào ô đăng nhập</p>
+            `;
+        }
+
+        function verifyKey() {
+            const key = document.getElementById('accessKey').value;
+            const tempKey = localStorage.getItem('tempKey');
+            
+            if (key === tempKey || key === 'boss') {
+                document.querySelector('.login-container').style.display = 'none';
+                document.querySelector('.container').style.display = 'block';
+                localStorage.setItem('authenticated', 'true');
+                localStorage.removeItem('tempKey');
+            } else {
+                alert('Key không hợp lệ!');
+                window.location.href = "about:blank";
+            }
+        }
+
+        const hexToChar = {
+            "10": "@", "11": "@", "12": "@", "13": "@", "14": "@", "15": "@", "16": "@", "17": "@",
+            "18": "@", "19": "", "1A": "@", "1B": "@", "1C": "@", "1D": "@", "1E": "@", "1F": "@",
+            "20": "i", "21": "e", "22": '𝜋', "23": ":", "24": "$", "25": "?", "26": "@", "27": "@",
+            "28": "@", "29": "@", "2A": "@", "2B": "@", "2C": ",", "2D": "x10", "2E": ".", "2F": "@",
+            "30": "0", "31": "1", "32": "2", "33": "3", "34": "4", "35": "5", "36": "6", "37": "7",
+            "38": "8", "39": "9", "3A": "𝗔", "3B": "𝗕", "3C": "𝗖", "3D": "𝗗", "3E": "𝗘", "3F": "𝗙",
+            "40": "M", "41": "Ans", "42": "A", "43": "B", "44": "C", "45": "D", "46": "E", "47": "F",
+            "48": "x", "49": "y", "4A": "PreAns", "4B": "@", "4C": "@", "4D": "@", "4E": "@", "4F": "@",
+            "50": "∑", "51": "∫", "52": "d/dx(", "53": "∏(", "54": "@", "55": "@", "56": "@", "57": "@",
+            "58": "Min(", "59": "Max(", "5A": "Mean(", "5B": "Sum(", "5C": "@", "5D": "@", "5E": "@", "5F": "@",
+            "60": "(", "61": "P(", "62": "Q(", "63": "R(", "64": "Not(", "65": "Neg(", "66": "Conjg(", "67": "Arg",
+            "68": "Abs", "69": "Rnd", "6A": "Det(", "6B": "Trn(", "6C": "sinh(", "6D": "cosh(", "6E": "tanh(", "6F": "sinh¹(",
+            "70": "cosh¹(", "71": "tanh¹(", "72": "e^(", "73": "10^(", "74": "√(", "75": "In(", "76": "³√(", "77": "sin(",
+            "78": "cos(", "79": "tan(", "7A": "sin¹(", "7B": "cos¹(", "7C": "tan¹(", "7D": "log(", "7E": "Pol(", "7F": "Rec(",
+            "80": "@", "81": "@", "82": "@", "83": "Int(", "84": "Intg(", "85": "Ref(", "86": "Rref(", "87": "RanInt#(",
+            "88": "GCD(", "89": "LCM(", "8A": "Rndfix(", "8B": "@", "8C": "@", "8D": "@", "8E": "@", "8F": "Rep(",
+            "90": "Imp(", "91": "Identify(", "92": "UnitV(", "93": "Angle(", "94": "@", "95": "@", "96": "@", "97": "@",
+            "98": "@", "99": "@", "9A": "@", "9B": "@", "9C": "@", "9D": "@", "9E": "@", "9F": "@",
+            "A0": "or", "A1": "xor", "A2": "xnor", "A3": "and", "A4": "@", "A5": "=", "A6": "+", "A7": "-",
+            "A8": "×", "A9": "÷", "AA": "÷R", "AB": "•", "AC": "∠", "AD": "𝗣", "AE": "𝗖", "AF": "@",
+            "B0": "@", "B1": "@", "B2": "@", "B3": "@", "B4": "@", "B5": "@", "B6": "@", "B7": "@",
+            "B8": "x^", "B9": "y^", "BA": "x1^", "BB": "x2^", "BC": "@", "BD": "@", "BE": "@", "BF": "@",
+            "C0": "-", "C1": "b", "C2": "o", "C3": "d", "C4": "h", "C5": "@", "C6": "@", "C7": "@",
+            "C8": "⌟", "C9": "^(", "CA": "*√(", "CB": "@", "CC": "@", "CD": "@", "CE": "@", "CF": "@",
+            "D0": ")", "D1": "▸t", "D2": "▸a+bi", "D3": "▸r∠𝜃", "D4": "¹", "D5": "²", "D6": "³", "D7": "%",
+            "D8": "!", "D9": "°", "DA": "ʳ", "DB": "ᵍ", "DC": "▫", "DD": "𝐄", "DE": "𝐏", "DF": "T",
+            "E0": "𝐆", "E1": "𝐌", "E2": "𝐤", "E3": "𝐦", "E4": "𝝁", "E5": "𝐧", "E6": "𝐩", "E7": "𝐟",
+            "E8": "@", "E9": "▸Simp", "EA": "@", "EB": "@", "EC": "@", "FD20": "an", "01": "@", "02": "@", "03": "@", "04": "@", "05": "@", "06": "@", "07": "@", "08": "@", "09": "@", "0A": "@", "0B": "@", "0C": "@", "0D": "@", "0E": "@", "0F": "@", "FD26": "@", "FD24": "@"
         };
-        
-        setTimeout(typeTerminal, 1000);
 
-        // Aimbot toggle functionality
-        document.getElementById('aimbot-toggle').addEventListener('change', function() {
-            const status = document.getElementById('aimbot-status');
-            const featuresActivated = document.getElementById('features-activated');
-            if(this.checked) {
-                status.classList.remove('hidden');
-                featuresActivated.classList.remove('hidden');
-                setTimeout(() => {
-                    featuresActivated.classList.add('hidden');
-                }, 2000);
-                setTimeout(() => {
-                    featuresActivated.classList.add('hidden');
-                }, 2000);
-            } else {
-                status.classList.add('hidden');
-                if(!document.getElementById('regedit-toggle').checked) {
-                    featuresActivated.classList.add('hidden');
-                }
+        function performConversion() {
+            const selectedFunction = document.getElementById("functionSelect").value;
+            const inputValue = document.getElementById("inputValue").value.trim();
+            let result = "";
+
+            if (selectedFunction === "token") {
+                const hexValues = inputValue.split(" ");
+                result = hexValues.map(h => hexToChar[h.toUpperCase()] || "?").join("");
+            } else if (selectedFunction === "hexToChar") {
+                const hexValues = inputValue.split(" ");
+                result = hexValues.map(h => String.fromCharCode(parseInt(h, 16))).join("");
+            } else if (selectedFunction === "charToHex") {
+                result = inputValue.split("").map(c => c.charCodeAt(0).toString(16)).join(" ");
             }
-        });
 
-        // DPI slider functionality
-        const dpiSlider = document.getElementById('dpi-slider');
-        const dpiValue = document.getElementById('dpi-value');
-        dpiSlider.addEventListener('input', function() {
-            dpiValue.textContent = this.value + ' DPI';
-        });
-
-        // Regedit toggle functionality
-        document.getElementById('regedit-toggle').addEventListener('change', function() {
-            const status = document.getElementById('regedit-status');
-            const featuresActivated = document.getElementById('features-activated');
-            if(this.checked) {
-                status.classList.remove('hidden');
-                featuresActivated.classList.remove('hidden');
-            } else {
-                status.classList.add('hidden');
-                if(!document.getElementById('aimbot-toggle').checked) {
-                    featuresActivated.classList.add('hidden');
-                }
-            }
-        });
-
-        // FF launch functionality
-        document.getElementById('ff-normal').addEventListener('click', function() {
-            const status = document.getElementById('ff-launch-status');
-            status.classList.remove('hidden');
-            setTimeout(() => {
-                window.location.href = "https://ff.garena.com";
-            }, 1500);
-        });
-
-        document.getElementById('ff-max').addEventListener('click', function() {
-            const status = document.getElementById('ff-launch-status');
-            status.classList.remove('hidden');
-            setTimeout(() => {
-                window.location.href = "https://ff.garena.com";
-            }, 1500);
-        });
+            document.getElementById("result").innerText = "Kết quả: " + result;
+        }
+    </script>
+    <style>
+        .login-box h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        @keyframes rainbow {
+            0% {background-position: 0% 50%}
+            50% {background-position: 100% 50%}
+            100% {background-position: 0% 50%}
+        }
+        .dev-credit {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            font-style: italic;
+        }
+    </style>
+    <div class="dev-credit">dev by: Boss</div>
+    <script>
+        // Show login form if not authenticated
+        if (!localStorage.getItem('authenticated')) {
+            document.querySelector('.login-container').style.display = 'flex';
+        } else {
+            document.querySelector('.container').style.display = 'block';
+        }
     </script>
 </body>
-</html>
+</html> 
